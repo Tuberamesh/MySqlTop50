@@ -146,3 +146,41 @@ SELECT
         ELSE 'Leaf'
     END AS type
 FROM Tree;
+
+# Find the ids of all stadiums that have at least 100 people for three consecutive days. The result should be ordered by visit_date.
+# Write your MySQL query statement below
+WITH valid_ids AS (
+    SELECT s1.id
+    FROM Stadium s1
+    JOIN Stadium s2 ON s2.id = s1.id + 1
+    JOIN Stadium s3 ON s3.id = s1.id + 2
+    WHERE s1.people >= 100
+      AND s2.people >= 100
+      AND s3.people >= 100
+
+    UNION
+
+    SELECT s1.id + 1
+    FROM Stadium s1
+    JOIN Stadium s2 ON s2.id = s1.id + 1
+    JOIN Stadium s3 ON s3.id = s1.id + 2
+    WHERE s1.people >= 100
+      AND s2.people >= 100
+      AND s3.people >= 100
+
+    UNION
+
+    SELECT s1.id + 2
+    FROM Stadium s1
+    JOIN Stadium s2 ON s2.id = s1.id + 1
+    JOIN Stadium s3 ON s3.id = s1.id + 2
+    WHERE s1.people >= 100
+      AND s2.people >= 100
+      AND s3.people >= 100
+)
+SELECT s.*
+FROM Stadium s
+JOIN valid_ids v ON s.id = v.id
+ORDER BY s.visit_date;
+
+
