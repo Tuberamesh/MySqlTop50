@@ -189,3 +189,17 @@ set sex=case
 when sex='f' then 'm'
 when sex='m' then 'f'
 end;
+
+
+
+
+
+#Capital Gain/Loss
+select stock_name ,
+sum(
+    case
+    when operation ='Buy' then -price
+    when operation ='Sell' then price
+    end) as capital_gain_loss 
+from Stocks 
+group by stock_name;
