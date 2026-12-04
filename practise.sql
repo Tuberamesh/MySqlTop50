@@ -183,4 +183,9 @@ FROM Stadium s
 JOIN valid_ids v ON s.id = v.id
 ORDER BY s.visit_date;
 
-
+#Swap the values of the sex column in the Salary table. Change 'f' to 'm' and 'm' to 'f'.
+update Salary 
+set sex=case
+when sex='f' then 'm'
+when sex='m' then 'f'
+end;
